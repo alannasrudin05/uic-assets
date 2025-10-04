@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>E-Ticket UIC</title>
+    <style>
+      body {
+        font-family: "Arial", sans-serif;
+        text-align: center;
+        font-size: 16px;
+        background-color: #f9f9f9;
+      }
+    </style>
+  </head>
+  <body class="bg-green-200 h-screen">
+    <!-- Wrapper utama e-ticket -->
+    <div
+      class="relative h-full w-5/12 mx-auto bg-no-repeat bg-cover bg-center"
+      style="background-image: url('assets/bg-full.png')"
+    >
+      <!-- Bagian atas (logo, background top, QR code) -->
+      <div class="absolute w-full">
+        <div
+          class="relative h-24 w-full bg-no-repeat bg-cover bg-top"
+          style="background-image: url('assets/bg-topi.png')"
+        >
+          <!-- Logo topi di tengah atas -->
+          <div
+            class="absolute top-0 left-1/2 -translate-x-1/2 w-44 h-20 bg-contain bg-no-repeat bg-top"
+            style="background-image: url('assets/logo-topi.png')"
+          ></div>
+
+          <!-- QR Code Box -->
+          <div
+            class="absolute bg-white rounded-xl p-5 top-64 z-50 left-1/2 -translate-x-1/2 w-5/12 h-auto shadow-lg"
+          >
+            <img
+              id="qrImage"
+              class="w-full"
+              src="assets/https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=UIC-123456"
+              alt="QR Code tiket peserta UIC"
+            />
+          </div>
+        </div>
+
+        <!-- Banner & e-ticket label -->
+        <div class="w-full">
+          <img
+            src="assets/UIC-banner.png"
+            alt="Banner Universitas Islam Cendekia"
+            class="w-5/12 mx-auto object-cover"
+          />
+          <img
+            src="assets/e-ticket.png"
+            alt="Tulisan E-Ticket"
+            class="w-3/12 mx-auto object-cover"
+          />
+        </div>
+
+        <!-- Nama Peserta -->
+        <p id="name" class="text-green-800 font-bold my-1">Nama Peserta</p>
+      </div>
+
+      <!-- Bagian bawah (background bawah + footer) -->
+      <div
+        class="absolute w-full bottom-0 h-3/6 bg-no-repeat bg-cover bg-center"
+        style="background-image: url('assets/bg-bawah.png')"
+      >
+        <!-- Gambar kertas dekorasi -->
+        <img
+          src="assets/paper.png"
+          alt="Dekorasi kertas sobekan"
+          class="absolute -top-20 w-full h-20 object-cover border-0"
+        />
+
+        <!-- Footer Sosial Media -->
+        <footer
+          class="absolute bottom-0 left-0 w-full bg-white h-10 flex items-center justify-center gap-4 text-sm"
+        >
+          <div class="flex items-center gap-2">
+            <img
+              src="assets/youtube-icon.png"
+              alt="Ikon YouTube"
+              class="h-5 w-5"
+            />
+            <span>LDK Channel</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <img
+              src="assets/instagram-icon.png"
+              alt="Ikon Instagram LDK"
+              class="h-5 w-5"
+            />
+            <span>@ldk_instagram</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <img
+              src="assets/instagram-icon.png"
+              alt="Ikon Instagram UIC"
+              class="h-5 w-5"
+            />
+            <span>@uic_instagram</span>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Script inject data -->
+    <script>
+      // Data simulasi (nama peserta & QR code)
+      const name = "Alan Nasrudin";
+      const qrCodeData = "UIC-654321";
+      const qrImageSrc = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${qrCodeData}`;
+
+      document.getElementById("name").textContent = name;
+      document.getElementById("qrImage").src = qrImageSrc;
+      document.getElementById(
+        "qrImage"
+      ).alt = `QR Code tiket peserta ${name} dengan kode ${qrCodeData}`;
+    </script>
+  </body>
+</html>
